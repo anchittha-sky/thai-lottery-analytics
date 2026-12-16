@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thai Lottery Analytics</title>
+<meta name="claude:search" content="แอปวิเคราะห์สถิติหวยไทย เลข 2 ตัวและ 3 ตัว และหวยมาเลย์ Magnum 4D จากผลรางวัลย้อนหลัง มีตารางความถี่ เลขจากสำนัก กระแสข่าว และผลทดสอบย้อนหลังเทียบกับการสุ่ม หน้าจอมือถือโทนขาว เขียวหัวเป็ด และทอง Thai lottery statistics app.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0A1630">
+<meta name="theme-color" content="#0B5F5B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="วิเคราะห์หวย">
@@ -15,59 +16,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A1630;--s1:#12234A;--s2:#182D5A;--line:#263F70;--gold:#E0B654;--text:#FFFFFF;--muted:#A9B6CC;--soft:#D5DCE8;--cold:#8EC1FF}
+:root{color-scheme:light;--bg:#FFFFFF;--tile:#F0F7F5;--s1:#FFFFFF;--s2:#FBF5E3;--line:#D3E3DF;--green:#0B5F5B;--gold:#E3B53F;--goldtx:#8A6100;--ink:#063B38;--text:#12312F;--muted:#58706D;--soft:#35504D;--cold:#A9D6D0}
 *{box-sizing:border-box}
-html,body{margin:0;background:#050D1F;color:var(--text);font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
+html,body{margin:0;background:#E9F1EF;color:var(--text);font-family:'IBM Plex Sans Thai',system-ui,sans-serif}
 button{font-family:inherit;cursor:pointer}
-a{color:var(--gold);text-decoration:none}
+a{color:var(--goldtx);text-decoration:none}
 .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:96px;position:relative}
 .num{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:2px}
 header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 8px;gap:10px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-weight:700;font-size:14px;flex:none}
-.pill{font-size:11px;font-weight:600;color:var(--bg);background:var(--muted);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--green);color:#F3CE6B;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-weight:700;font-size:14px;flex:none}
+.pill{font-size:11px;font-weight:600;color:var(--ink);background:#DCE7E4;border-radius:999px;padding:4px 10px;white-space:nowrap}
 h1{margin:0;font-size:21px}
 h2{margin:0;font-size:16px}
 .sub{font-size:12px;color:var(--muted)}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px}
 .px{margin-left:20px;margin-right:20px}
 .mt{margin-top:16px}
-.seg{background:var(--s1);border-radius:14px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg{background:#E6F1EE;border-radius:14px;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .seg button{min-height:44px;border:0;border-radius:10px;font-size:15px;font-weight:600;background:transparent;color:var(--muted)}
-.seg button.on{background:var(--gold);color:var(--bg)}
+.seg button.on{background:var(--green);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;background:transparent;color:var(--soft);border:1px solid var(--line)}
-.chips button.on{background:#fff;color:var(--bg);border-color:#fff}
+.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{min-height:44px;padding:0;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
-.tabs button.on{border-bottom-color:var(--gold);color:#fff}
-.row{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:#fff;width:100%;text-align:left;font:inherit;min-height:56px}
-.bar{height:6px;background:var(--bg);border-radius:999px;overflow:hidden}
+.tabs button.on{border-bottom-color:var(--gold);color:var(--green)}
+.row{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--text);width:100%;text-align:left;font:inherit;min-height:56px}
+.bar{height:6px;background:#E3EEEB;border-radius:999px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--gold);border-radius:999px}
-.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.note{background:var(--s2);border-radius:14px;padding:14px;font-size:13px;line-height:1.6;color:var(--soft)}
+.list{list-style:none;padding:0;margin-top:0;margin-bottom:0;display:flex;flex-direction:column;gap:8px}
+.note{background:var(--s2);border:1px solid #EEDFB0;border-radius:14px;padding:14px;font-size:13px;line-height:1.6;color:var(--soft)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .badge{font-size:11px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.b-has{background:var(--gold);color:var(--bg)}.b-build{background:var(--cold);color:var(--bg)}.b-new{border:1px solid var(--line);color:var(--soft)}
+.b-has{background:var(--gold);color:var(--ink)}.b-build{background:var(--cold);color:var(--ink)}.b-new{border:1px solid var(--line);color:var(--soft)}
 .heat{display:grid;gap:3px}
 .heat span{border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-size:11px;font-weight:600;height:28px}
-nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(5,1fr);background:#0D1C3D;border-top:1px solid var(--line);padding:6px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:2px solid var(--gold);padding:6px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
 nav.bottom button{background:transparent;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;min-height:48px}
-nav.bottom button.on{color:var(--gold);font-weight:600}
-.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#fff;border-radius:12px}
+nav.bottom button.on{color:var(--green);font-weight:600}
+.back{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--green);border-radius:12px}
 dl{margin:0}
 .kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
 .kv:last-child{border-bottom:0}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{font-size:11px;color:var(--muted);font-weight:500;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
-td{padding:12px 8px;border-bottom:1px solid #1C3260}
+td{padding:12px 8px;border-bottom:1px solid #E3EEEB}
 .slider{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
 .slider:last-child{border-bottom:0}
-input[type=range]{width:100%;accent-color:var(--gold);height:28px}
-.btn{min-height:46px;border-radius:12px;border:0;background:var(--gold);color:var(--bg);font-weight:700;font-size:15px;width:100%}
-.btn.ghost{background:transparent;border:1px dashed var(--gold);color:var(--gold)}
-.ok{color:#7FE0A8}.warn{color:#FFB46B}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:700;font-size:15px;width:100%}
+.btn.ghost{background:transparent;border:1px dashed var(--gold);color:var(--green)}
+.ok{color:#0F7A4A}.warn{color:#A45410}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ function stats(){
   return CACHE[ck]={rows,P,max,lift:sc.lift,scoreMin5,SPn:SP.length};
 }
 function emptyState(title,msg){ return `<div class="card px" style="margin-top:12px;text-align:center;padding:22px 16px"><div style="font-weight:700;margin-bottom:6px">${title}</div><div class="sub" style="line-height:1.6">${msg}</div></div>`; }
-const REAL_PILL='<span class="pill" style="background:#7FE0A8">ข้อมูลจริง</span>';
+const REAL_PILL='<span class="pill" style="background:#BFE5D2">ข้อมูลจริง</span>';
 
 // ===== ข้อมูลสำนัก (เก็บจากข่าวที่เผยแพร่ก่อนวันออกรางวัล) — อยู่ใน data.js: tips[ชื่อสำนัก][วันที่]["2"|"3"] =====
 const TIPS = DATA.tips || {};
@@ -241,9 +242,9 @@ function pageHome(){
     list = `<ol class="list px" style="margin-top:12px">${show.map((x,i)=>`
       <li><button class="row" onclick="set({page:'detail',pick:'${x.n}'})">
         <span style="width:20px;font-size:13px;color:var(--muted);font-weight:600">${i<10?i+1:'='}</span>
-        <span class="num" style="font-size:26px;width:${S.digits==='3'?64:44}px;color:${i<3?'var(--gold)':'#fff'}">${x.n}</span>
+        <span class="num" style="font-size:26px;width:${S.digits==='3'?64:44}px;color:${i<3?'var(--green)':'var(--text)'}">${x.n}</span>
         <span style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
-          <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>ออก ${x.count} ครั้งในช่วงนี้</span><b style="color:#fff">${x.score.toFixed(1)}</b></span>
+          <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>ออก ${x.count} ครั้งในช่วงนี้</span><b style="color:var(--text)">${x.score.toFixed(1)}</b></span>
           <span class="bar"><i style="width:${x.score}%"></i></span>
         </span></button></li>`).join('')}</ol>
       ${ties.length?`<div class="px" style="margin-top:10px"><button class="btn ghost" onclick="set({showTies:${!S.showTies}})">${S.showTies?'ซ่อนเลขคะแนนเท่ากัน':`มีอีก ${ties.length} เลขคะแนนเท่ากับอันดับ 10 — ดูเพิ่ม`}</button></div>`:''}`;
@@ -257,9 +258,9 @@ function pageHome(){
       const show=S.showTies?top.concat(ties):top;
       list=`<ol class="list px" style="margin-top:12px">${show.map((x,i)=>`<li><button class="row" onclick="set({page:'detail',pick:'${x.n}'})">
         <span style="width:20px;font-size:13px;color:var(--muted);font-weight:600">${i<10?i+1:'='}</span>
-        <span class="num" style="font-size:26px;width:${S.digits==='3'?64:44}px;color:${i<3?'var(--gold)':'#fff'}">${x.n}</span>
+        <span class="num" style="font-size:26px;width:${S.digits==='3'?64:44}px;color:${i<3?'var(--green)':'var(--text)'}">${x.n}</span>
         <span style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
-          <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>${S.group==='pop'?`${x.count} จาก ${ps.n} สำนัก`:`สถิติ ${(x.st||0).toFixed(0)}${ps?` · สำนัก ${x.score.toFixed(0)}`:''}${ts?` · กระแส ${x.tr.toFixed(0)}`:''}`}</span><b style="color:#fff">${x[key].toFixed(1)}</b></span>
+          <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>${S.group==='pop'?`${x.count} จาก ${ps.n} สำนัก`:`สถิติ ${(x.st||0).toFixed(0)}${ps?` · สำนัก ${x.score.toFixed(0)}`:''}${ts?` · กระแส ${x.tr.toFixed(0)}`:''}`}</span><b style="color:var(--text)">${x[key].toFixed(1)}</b></span>
           <span class="bar"><i style="width:${x[key]}%"></i></span></span></button></li>`).join('')}</ol>
         ${ties.length?`<div class="px" style="margin-top:10px"><button class="btn ghost" onclick="set({showTies:${!S.showTies}})">${S.showTies?'ซ่อนเลขคะแนนเท่ากัน':`มีอีก ${ties.length} เลขคะแนนเท่ากับอันดับ 10 — ดูเพิ่ม`}</button></div>`:''}
         <p class="px sub" style="margin-top:10px">${ps?`เลขสำนักงวด ${NEXT_DRAW} จาก ${ps.n} สำนัก`:'เลขสำนักงวดนี้ยังไม่ออก'} · ${ts?`กระแสจากข่าวโซเชียล ${ts.n} เรื่อง`:'ยังไม่มีข่าวกระแสงวดนี้'}</p>`;
@@ -268,28 +269,28 @@ function pageHome(){
     const last=rec.rows[rec.rows.length-1];
     list = emptyState(`รอเลขสำนักงวด ${NEXT_DRAW}`,`ระบบเก็บเลขอัตโนมัติทุกวันช่วง 5 วันก่อนหวยออก (นับรวมวันหวยออก) คะแนน${S.group==='pop'?'สำนัก':'รวม'}จะขึ้นเมื่อมีข้อมูล`)+
       (last?`<div class="card px" style="margin-top:10px"><div class="sub">งวดที่แล้ว (${thDate(last.date)}) แม่จำเนียรให้</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${last.tips.map(t=>`<span class="num" style="font-size:16px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;letter-spacing:1px;${t===last.result?'background:var(--gold);color:var(--bg)':''}">${t}</span>`).join('')}</div>
-        <div class="sub" style="margin-top:8px">ผลจริง <b class="num" style="color:#fff;letter-spacing:1px">${last.result}</b> · ${last.ex?'ถูก':(last.pm?'ถูกแบบกลับ':'ไม่ถูก')}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${last.tips.map(t=>`<span class="num" style="font-size:16px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;letter-spacing:1px;${t===last.result?'background:var(--gold);color:var(--ink)':''}">${t}</span>`).join('')}</div>
+        <div class="sub" style="margin-top:8px">ผลจริง <b class="num" style="color:var(--text);letter-spacing:1px">${last.result}</b> · ${last.ex?'ถูก':(last.pm?'ถูกแบบกลับ':'ไม่ถูก')}</div>
         <button class="btn ghost" style="margin-top:12px" onclick="set({page:'pop',popView:'sources'})">ดูประวัติความแม่นของสำนัก</button></div>`:'');
     }
   }
   const info = {combined:['Combined Numbers — Top 10','สถิติ + สำนัก + กระแส'],stat:['Statistical Numbers — Top 10','สูตร 4 ปัจจัย'],pop:['Popular Numbers — Top 10','จากสำนัก']}[S.group];
   return head + `
-  <section class="card px" style="border-color:#E0B654">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--gold)">เลขวิเคราะห์งวดนี้</span><b>${NEXT_DRAW}</b></div>
+  <section class="card px" style="border-color:var(--gold);border-width:2px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--green)">เลขวิเคราะห์งวดนี้</span><b>${NEXT_DRAW}</b></div>
     <div class="grid2" style="margin-top:12px">
-      ${[['3','เลข 3 ตัว'],['2','เลข 2 ตัว']].map(([d,l])=>{const t=topFor(d);return `<div style="background:var(--bg);border-radius:12px;padding:12px"><div class="sub">${l}</div><div class="num" style="font-size:34px;color:var(--gold);line-height:1.2">${t.top[0].n}</div><div class="sub" style="margin-top:4px">อันดับ 2–3: <b class="num" style="color:#fff;letter-spacing:1px">${t.top[1].n} · ${t.top[2].n}</b></div></div>`;}).join('')}
+      ${[['3','เลข 3 ตัว'],['2','เลข 2 ตัว']].map(([d,l])=>{const t=topFor(d);return `<div style="background:var(--tile);border-radius:12px;padding:12px"><div class="sub">${l}</div><div class="num" style="font-size:34px;color:var(--green);line-height:1.2">${t.top[0].n}</div><div class="sub" style="margin-top:4px">อันดับ 2–3: <b class="num" style="color:var(--text);letter-spacing:1px">${t.top[1].n} · ${t.top[2].n}</b></div></div>`;}).join('')}
     </div>
     <div class="sub" style="margin-top:10px;line-height:1.6">${topFor('2').src} · ${PERNAME[S.period]}${S.period==='1y'?' (เลข 3 ตัวใช้ข้อมูล 5 ปี)':''} · คะแนนสูงสุดจากสูตร ไม่ใช่โอกาสถูกรางวัล</div>
   </section>
   <div class="px mt">${seg('digits',DIG)}</div>
   <div class="px" style="margin-top:12px">${chips('period',PER)}</div>
   <div class="px sub" style="margin-top:8px">ช่วงข้อมูลที่ใช้คำนวณ: ${PERNAME[S.period]} · ${st.P.length} งวด · ${thDate(st.P[0].date)} – ${thDate(LATEST.date)}</div>
-  ${st.scoreMin5?`<div class="px" style="margin-top:6px;font-size:12px;color:var(--gold);line-height:1.6">ข้อมูล 1 ปีน้อยเกินไปสำหรับเลข 3 ตัว (1,000 แบบ) คะแนนจึงคำนวณจากข้อมูล 5 ปี (${st.SPn} งวด) · ตัวเลขจำนวนครั้งยังแสดงตามช่วง 1 ปี</div>`:''}
+  ${st.scoreMin5?`<div class="px" style="margin-top:6px;font-size:12px;color:var(--green);line-height:1.6">ข้อมูล 1 ปีน้อยเกินไปสำหรับเลข 3 ตัว (1,000 แบบ) คะแนนจึงคำนวณจากข้อมูล 5 ปี (${st.SPn} งวด) · ตัวเลขจำนวนครั้งยังแสดงตามช่วง 1 ปี</div>`:''}
   <div class="px mt">${tabs('group',[['stat','สถิติ'],['pop','สำนัก'],['combined','วิเคราะห์รวม']])}</div>
   <div class="px" style="margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>${info[0]}</h2><span class="sub">${info[1]}</span></div>
   ${list}
-  <div class="note px mt" style="display:flex;gap:10px">${svg('info',20,'#E0B654')}<span>คะแนนเป็นการสรุปข้อมูลย้อนหลัง ไม่ใช่ความน่าจะเป็นในการถูกรางวัล ทุกเลขมีโอกาสออกเท่ากันในแต่ละงวด <a href="#" onclick="set({page:'perf'});return false"><b>ดูผลทดสอบย้อนหลัง</b></a></span></div>`;
+  <div class="note px mt" style="display:flex;gap:10px">${svg('info',20,'#8A6100')}<span>คะแนนเป็นการสรุปข้อมูลย้อนหลัง ไม่ใช่ความน่าจะเป็นในการถูกรางวัล ทุกเลขมีโอกาสออกเท่ากันในแต่ละงวด <a href="#" onclick="set({page:'perf'});return false"><b>ดูผลทดสอบย้อนหลัง</b></a></span></div>`;
 }
 
 function pageDetail(){
@@ -301,7 +302,7 @@ function pageDetail(){
   const ps=[...permSet(x.n)].filter(p=>p!==x.n);
   return `<header class="top" style="justify-content:flex-start"><button class="back" aria-label="กลับ" onclick="set({page:'home'})">${svg('back')}</button><div><div style="font-size:16px;font-weight:700">ที่มาของคะแนน</div><div class="sub">${S.digits==='2'?'เลข 2 ตัว':'เลข 3 ตัว'} · ${PERNAME[S.period]} (${st.P.length} งวด)</div></div></header>
   <section class="card px" style="text-align:center;padding:20px">
-    <div class="num" style="font-size:72px;line-height:1;color:var(--gold);letter-spacing:6px">${x.n}</div>
+    <div class="num" style="font-size:72px;line-height:1;color:var(--green);letter-spacing:6px">${x.n}</div>
     <div class="sub" style="margin-top:8px;font-size:13px">คะแนนสถิติ · อันดับ ${rank}${tie?' (คะแนนเท่ากับเลขอื่น)':''}</div>
     <div class="num" style="font-size:40px">${x.score.toFixed(1)}</div>
     ${ps.length?`<div class="sub" style="margin-top:6px">${S.digits==='2'?'เลขกลับ':'เลขสลับตำแหน่ง'}: ${ps.join(' · ')}</div>`:''}
@@ -319,12 +320,12 @@ function pageDetail(){
 
 function pageStat(){
   const st=stats(), two=S.digits==='2';
-  const shades=['#182D5A','#2E4470','#6B6A5C','#A78B4F','#E0B654'];
+  const shades=['#EAF4F2','#C3E0DB','#86C0B8','#2B7F78','#0B5F5B'];
   const D=[...'0123456789'];
   let heat;
   if(two){
     const mx=st.max||1; const lv=c=>c===0?0:Math.min(4,1+Math.floor(c/mx*3.999));
-    const cell=n=>{const c=st.rows[+n].count;const l=lv(c);return `<span title="${n}: ${c} ครั้ง" style="background:${shades[l]};color:${l>=3?'#0A1630':'#D5DCE8'}">${n}</span>`;};
+    const cell=n=>{const c=st.rows[+n].count;const l=lv(c);return `<span title="${n}: ${c} ครั้ง" style="background:${shades[l]};color:${l>=3?'#FFFFFF':'#12312F'}">${n}</span>`;};
     heat=`<div class="heat" style="grid-template-columns:16px repeat(10,1fr)"><span></span>${D.map(d=>`<span style="height:16px;color:var(--muted);font-size:10px">${d}</span>`).join('')}
       ${D.map(t=>`<span style="color:var(--muted);font-size:10px">${t}</span>`+D.map(u=>cell(t+u)).join('')).join('')}</div>`;
   } else {
@@ -332,7 +333,7 @@ function pageStat(){
     const mx=Math.max(...pos.flat()), mn=Math.min(...pos.flat());
     const lv=c=>mx===mn?2:Math.min(4,Math.floor((c-mn)/(mx-mn)*4.999));
     heat=`<div class="heat" style="grid-template-columns:52px repeat(10,1fr)"><span></span>${D.map(d=>`<span style="height:16px;color:var(--muted);font-size:10px">${d}</span>`).join('')}
-      ${['หลักร้อย','หลักสิบ','หลักหน่วย'].map((l,r)=>`<span style="color:var(--muted);font-size:11px;justify-content:flex-start">${l}</span>`+pos[r].map((c,d)=>{const L=lv(c);return `<span title="${l} เลข ${d}: ${c} ครั้ง" style="height:44px;flex-direction:column;background:${shades[L]};color:${L>=3?'#0A1630':'#D5DCE8'}">${d}<small style="font-size:9px;font-weight:500">${c}</small></span>`;}).join('')).join('')}</div>
+      ${['หลักร้อย','หลักสิบ','หลักหน่วย'].map((l,r)=>`<span style="color:var(--muted);font-size:11px;justify-content:flex-start">${l}</span>`+pos[r].map((c,d)=>{const L=lv(c);return `<span title="${l} เลข ${d}: ${c} ครั้ง" style="height:44px;flex-direction:column;background:${shades[L]};color:${L>=3?'#FFFFFF':'#12312F'}">${d}<small style="font-size:9px;font-weight:500">${c}</small></span>`;}).join('')).join('')}</div>
       <p class="sub" style="margin:8px 0 0">ตัวเลขเล็ก = จำนวนครั้งที่ตัวเลขนั้นอยู่ในหลักนั้น</p>`;
   }
   const hot=S.list==='hot';
@@ -351,7 +352,7 @@ function pageStat(){
   <div class="px mt">${tabs('list',[['hot','เลขออกบ่อย (Hot)'],['cold','เลขขาด (Cold)']])}</div>
   <div class="px sub" style="margin-top:10px">${hot?'5 อันดับที่ออกบ่อยที่สุดในช่วงที่เลือก':`5 อันดับที่หายไปนานที่สุด (นับจากข้อมูลทั้งหมด)${never?` · อีก ${never} เลขยังไม่เคยออกเลยตั้งแต่ ${thDate(ALL[0].date)}`:''}`}</div>
   <ol class="list px" style="margin-top:10px">${items.map(x=>`<li><button class="row" style="display:grid;grid-template-columns:70px 1fr 1fr;gap:8px" onclick="set({page:'detail',pick:'${x.n}'})">
-    <span class="num" style="font-size:24px;color:${hot?'var(--gold)':'var(--cold)'}">${x.n}</span>
+    <span class="num" style="font-size:24px;color:${hot?'var(--green)':'var(--goldtx)'}">${x.n}</span>
     <span><div class="sub" style="font-size:11px">${hot?'จำนวนครั้งที่ออก':'ไม่ปรากฏมาแล้ว'}</div><b>${hot?x.count+' ครั้ง':x.gap+' งวด'}</b></span>
     <span><div class="sub" style="font-size:11px">${hot?'อัตราความถี่':'ออกครั้งล่าสุด'}</div><b>${hot?pct(x.rate):thDate(x.last)}</b></span></button></li>`).join('')}</ol>
   <div class="note px mt">เลขออกบ่อยหรือเลขขาด ไม่ได้แปลว่ามีโอกาสออกมากขึ้นในงวดถัดไป เป็นเพียงการสรุปข้อมูลในอดีต</div>`;
@@ -362,22 +363,22 @@ function pagePop(){
   const recs=SRC_NAMES.map(nm=>sourceRecord(nm,d));
   const nt=nextTips(d);
   let body='';
-  const chipsN=(t,res)=>`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${t.map(x=>`<span class="num" style="font-size:16px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;letter-spacing:1px;${x===res?'background:var(--gold);color:var(--bg)':''}">${x}</span>`).join('')}</div>`;
+  const chipsN=(t,res)=>`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${t.map(x=>`<span class="num" style="font-size:16px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;letter-spacing:1px;${x===res?'background:var(--gold);color:var(--ink)':''}">${x}</span>`).join('')}</div>`;
   if(S.popView==='nums'){
     body = nt.length
       ? `<div class="px" style="margin-top:14px"><h2>งวด ${NEXT_DRAW}</h2><div class="sub" style="margin-top:4px">${nt.length} สำนัก · เก็บล่าสุด ${DATA.updated?DATA.updated.slice(0,10):''}</div></div>`+nt.map(s=>`<section class="card px" style="margin-top:10px"><b>${s.name}</b>${chipsN(s.tips)}</section>`).join('')
       : emptyState(`เลขสำนักงวด ${NEXT_DRAW}`,'ยังไม่มี · ระบบเก็บอัตโนมัติทุกวันช่วง 5 วันก่อนหวยออก (นับรวมวันหวยออก)');
     const withLast=recs.map(r=>({r,last:r.rows[r.rows.length-1]})).filter(x=>x.last&&x.last.date===LATEST.date);
-    if(withLast.length) body+=`<div class="px" style="margin-top:20px"><h2>งวดล่าสุด ${thDate(LATEST.date)}</h2><div class="sub" style="margin-top:4px">ผลจริง ${d==='2'?'เลขท้าย 2 ตัว':'3 ตัวท้าย'} <b class="num" style="color:#fff;letter-spacing:1px">${d==='2'?LATEST.two:LATEST.three}</b></div></div>`+
+    if(withLast.length) body+=`<div class="px" style="margin-top:20px"><h2>งวดล่าสุด ${thDate(LATEST.date)}</h2><div class="sub" style="margin-top:4px">ผลจริง ${d==='2'?'เลขท้าย 2 ตัว':'3 ตัวท้าย'} <b class="num" style="color:var(--text);letter-spacing:1px">${d==='2'?LATEST.two:LATEST.three}</b></div></div>`+
       withLast.map(({r,last})=>`<section class="card px" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b>${r.name}</b><span class="badge ${last.ex||last.pm?'b-has':'b-new'}">${last.ex?'ถูก':(last.pm?(d==='2'?'ถูกแบบกลับ':'ถูกแบบสลับ'):'ไม่ถูก')}</span></div>${chipsN(last.tips,last.result)}</section>`).join('');
   }
   if(S.popView==='sources') body=`<ul class="list px" style="margin-top:12px">${recs.map(r=>`<li class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${r.name}</b><span class="badge ${BADGE[r.status]}">${r.status}</span></div>
       <div class="sub" style="margin-top:4px">${(DATA.sourceInfo||{})[r.name]||''}</div>
       ${r.n?`<div class="sub" style="margin-top:12px;font-size:11px">ความแม่นย้อนหลัง ${r.n} งวด (${d==='2'?'เลข 2 ตัว':'เลข 3 ตัว'})</div>
         <div class="grid3" style="margin-top:4px;font-size:11px;color:var(--muted)">
-          <span>ตรงลำดับ<br><b style="font-size:13px;color:#fff">${r.ex}/${r.n} (${(r.ex/r.n*100).toFixed(1)}%)</b></span>
-          <span>${d==='2'?'รวมกลับ':'รวมสลับ'}<br><b style="font-size:13px;color:#fff">${r.pm}/${r.n} (${(r.pm/r.n*100).toFixed(1)}%)</b></span>
-          <span>เลขที่ให้/งวด<br><b style="font-size:13px;color:#fff">${(r.rows.reduce((a,x)=>a+x.tips.length,0)/r.n).toFixed(1)}</b></span></div>
+          <span>ตรงลำดับ<br><b style="font-size:13px;color:var(--text)">${r.ex}/${r.n} (${(r.ex/r.n*100).toFixed(1)}%)</b></span>
+          <span>${d==='2'?'รวมกลับ':'รวมสลับ'}<br><b style="font-size:13px;color:var(--text)">${r.pm}/${r.n} (${(r.pm/r.n*100).toFixed(1)}%)</b></span>
+          <span>เลขที่ให้/งวด<br><b style="font-size:13px;color:var(--text)">${(r.rows.reduce((a,x)=>a+x.tips.length,0)/r.n).toFixed(1)}</b></span></div>
         <button class="btn ghost" style="margin-top:12px;min-height:40px" onclick="set({openHist:S.openHist==='${r.name}'?'':'${r.name}'})">${S.openHist===r.name?'ซ่อนประวัติรายงวด':'ดูประวัติรายงวด'}</button>
         ${S.openHist===r.name?`<ul class="list" style="margin-top:10px">${r.rows.slice().reverse().map(x=>`<li style="border-top:1px solid var(--line);padding-top:8px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${thDate(x.date)}</b><span>ผล <b class="num" style="letter-spacing:1px">${x.result}</b> · <span class="${x.ex||x.pm?'ok':'sub'}">${x.ex?'ถูก':(x.pm?'ถูกแบบสลับ':'ไม่ถูก')}</span></span></div><div class="sub" style="margin-top:4px;letter-spacing:.5px">${x.tips.join(' ')}</div></li>`).join('')}</ul>`:''}`
       :`<div class="sub" style="margin-top:10px">ยังไม่มีประวัติ${d==='3'?'เลข 3 ตัว':''}ที่ตรวจกับผลจริงได้</div>`}
@@ -387,7 +388,7 @@ function pagePop(){
     const ev=trendEvents(NEXT_ISO,d), ts=trendScores(d);
     const attr=s=>String(s||'').replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
     const card=(e,res)=>`<section class="card px" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b style="line-height:1.5">${attr(e.title)}</b><span class="badge b-build" style="white-space:nowrap">${attr(e.from||'ข่าว')}</span></div>
-      <div class="sub" style="margin-top:4px">${e.date?thDate(e.date):''}${e.url?` · <a href="${attr(e.url)}" target="_blank" rel="noopener" style="color:var(--gold)">อ่านข่าว</a>`:''}</div>${chipsN(e.nums,res)}</section>`;
+      <div class="sub" style="margin-top:4px">${e.date?thDate(e.date):''}${e.url?` · <a href="${attr(e.url)}" target="_blank" rel="noopener" style="color:var(--goldtx)">อ่านข่าว</a>`:''}</div>${chipsN(e.nums,res)}</section>`;
     if(ev.length){
       const top=ts.rows.sort((a,b)=>b.count-a.count||(a.n<b.n?-1:1)).slice(0,10);
       body=`<div class="px" style="margin-top:14px"><h2>กระแสงวด ${NEXT_DRAW}</h2><div class="sub" style="margin-top:4px">${ev.length} เรื่อง จากข่าวที่รายงานกระแส Facebook / TikTok</div></div>
@@ -396,7 +397,7 @@ function pagePop(){
     } else body=emptyState(`กระแสงวด ${NEXT_DRAW}`,'ยังไม่มี · ระบบเก็บจากข่าวที่รายงานเลขดังใน Facebook และ TikTok ทุกวันช่วง 5 วันก่อนหวยออก');
     const lastEv=trendEvents(LATEST.date,d);
     if(lastEv.length){ const res=d==='2'?LATEST.two:LATEST.three;
-      body+=`<div class="px" style="margin-top:20px"><h2>งวดล่าสุด ${thDate(LATEST.date)}</h2><div class="sub" style="margin-top:4px">ผลจริง <b class="num" style="color:#fff;letter-spacing:1px">${res}</b> · ตัวเลขที่ไฮไลต์คือเลขที่ออก</div></div>`+lastEv.map(e=>card(e,res)).join(''); }
+      body+=`<div class="px" style="margin-top:20px"><h2>งวดล่าสุด ${thDate(LATEST.date)}</h2><div class="sub" style="margin-top:4px">ผลจริง <b class="num" style="color:var(--text);letter-spacing:1px">${res}</b> · ตัวเลขที่ไฮไลต์คือเลขที่ออก</div></div>`+lastEv.map(e=>card(e,res)).join(''); }
     body+=`<p class="px sub" style="margin-top:10px;line-height:1.6">ดึงจาก Facebook และ TikTok โดยตรงไม่ได้ จึงเก็บจากข่าวที่รายงานกระแสโซเชียล · ได้เฉพาะกระแสที่ดังจนเป็นข่าว</p>`;
   }
   return `<header class="top"><div><h1>เลขจากสำนัก</h1><div class="sub">Popular Numbers</div></div>${REAL_PILL}</header>
@@ -446,7 +447,7 @@ function pagePerf(){
       ${bar(rate,rate.toFixed(1)+'%','var(--gold)')}
       ${mjRate===null?none:bar(mjRate,mjRate.toFixed(1)+'%','var(--cold)')}
       ${none}
-      ${bar(base,base+'%','#4A5F86')}
+      ${bar(base,base+'%','#B5C6C2')}
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:11px;color:var(--muted);margin-top:6px"><span>สถิติ</span><span>แม่จำเนียร</span><span>รวม</span><span>สุ่ม</span></div>
   </section>
@@ -458,9 +459,9 @@ function pagePerf(){
     <tr><td><b>รวม</b></td><td colspan="2" class="sub">เริ่มทดสอบได้เมื่อมีเลขสำนักครบทุกงวดที่ทดสอบ</td></tr>
     <tr><td><b>สุ่ม 10 เลข</b></td><td>${two?10:1}%</td><td>${two?18.2:5.0}%</td></tr>
   </table></div>
-  <div class="note px mt"><b style="color:var(--gold)">ผลที่ได้:</b> ทั้งสูตรสถิติ${two?'และแม่จำเนียร':''}ยังได้ผลใกล้เคียงการสุ่ม ส่วนต่างที่เห็นเกิดจากความบังเอิญได้${two?` (แม่จำเนียรมีข้อมูลแค่ ${mj.n} งวด ยังน้อยเกินจะสรุป)`:''}</div>
+  <div class="note px mt"><b style="color:var(--green)">ผลที่ได้:</b> ทั้งสูตรสถิติ${two?'และแม่จำเนียร':''}ยังได้ผลใกล้เคียงการสุ่ม ส่วนต่างที่เห็นเกิดจากความบังเอิญได้${two?` (แม่จำเนียรมีข้อมูลแค่ ${mj.n} งวด ยังน้อยเกินจะสรุป)`:''}</div>
   <div class="px" style="margin-top:18px"><h2>ผลรายงวดล่าสุด (สถิติ)</h2></div>
-  <ul class="list px" style="margin-top:10px">${bt.res.slice(-8).reverse().map(r=>{const hit=exact?r.exact:r.perm;return `<li class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${thDate(r.date)}</b><div class="sub">ผลจริง <span class="num" style="color:#fff;letter-spacing:1px">${r.result}</span></div></span><span class="badge" style="${hit?'background:var(--gold);color:var(--bg)':'border:1px solid var(--line);color:var(--muted)'}">${hit?'ถูก':'ไม่ถูก'}</span></div><div class="sub" style="margin-top:6px;letter-spacing:.5px">Top 10: ${r.top.join(' ')}</div></li>`;}).join('')}</ul>`;
+  <ul class="list px" style="margin-top:10px">${bt.res.slice(-8).reverse().map(r=>{const hit=exact?r.exact:r.perm;return `<li class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${thDate(r.date)}</b><div class="sub">ผลจริง <span class="num" style="color:var(--text);letter-spacing:1px">${r.result}</span></div></span><span class="badge" style="${hit?'background:var(--gold);color:var(--ink)':'border:1px solid var(--line);color:var(--muted)'}">${hit?'ถูก':'ไม่ถูก'}</span></div><div class="sub" style="margin-top:6px;letter-spacing:.5px">Top 10: ${r.top.join(' ')}</div></li>`;}).join('')}</ul>`;
 }
 
 function pageAdmin(){
@@ -555,19 +556,19 @@ function gameBar(){
 function myRowsHtml(rows){
   return `<ol class="list px" style="margin-top:12px">${rows.map((x,i)=>`<li><button class="row" onclick="set({page:'detail',pick:'${x.n}'})">
     <span style="width:20px;font-size:13px;color:var(--muted);font-weight:600">${i+1}</span>
-    <span class="num" style="font-size:24px;width:78px;color:${i<3?'var(--gold)':'#fff'}">${x.n}</span>
+    <span class="num" style="font-size:24px;width:78px;color:${i<3?'var(--green)':'var(--text)'}">${x.n}</span>
     <span style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
-      <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>ออก ${x.count} ครั้งในช่วงนี้</span><b style="color:#fff">${x.score.toFixed(1)}</b></span>
+      <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>ออก ${x.count} ครั้งในช่วงนี้</span><b style="color:var(--text)">${x.score.toFixed(1)}</b></span>
       <span class="bar"><i style="width:${x.score}%"></i></span></span></button></li>`).join('')}</ol>`;
 }
 function pageMyHome(){
   const st=myStats(); const top=myTop(st.sc,10).map(n=>myRow(st,n)); const nx=myNextDraw();
   return topHeader('Thai Lottery Analytics','หวยมาเลย์ · Magnum 4D').replace('<span class="pill">ข้อมูลตัวอย่าง</span>',REAL_PILL) + `
-  <section class="card px" style="border-color:#E0B654">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--gold)">เลขวิเคราะห์งวดนี้</span><b>${dayName(nx)} ${thDateLong(nx)}</b></div>
-    <div style="background:var(--bg);border-radius:12px;padding:14px;margin-top:12px;text-align:center">
-      <div class="sub">เลข 4 ตัว อันดับ 1</div><div class="num" style="font-size:44px;color:var(--gold);letter-spacing:6px;line-height:1.2">${top[0].n}</div>
-      <div class="sub" style="margin-top:4px">อันดับ 2–3: <b class="num" style="color:#fff;letter-spacing:1px">${top[1].n} · ${top[2].n}</b></div></div>
+  <section class="card px" style="border-color:var(--gold);border-width:2px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-size:14px;font-weight:700;color:var(--green)">เลขวิเคราะห์งวดนี้</span><b>${dayName(nx)} ${thDateLong(nx)}</b></div>
+    <div style="background:var(--tile);border-radius:12px;padding:14px;margin-top:12px;text-align:center">
+      <div class="sub">เลข 4 ตัว อันดับ 1</div><div class="num" style="font-size:44px;color:var(--green);letter-spacing:6px;line-height:1.2">${top[0].n}</div>
+      <div class="sub" style="margin-top:4px">อันดับ 2–3: <b class="num" style="color:var(--text);letter-spacing:1px">${top[1].n} · ${top[2].n}</b></div></div>
     <div class="sub" style="margin-top:10px;line-height:1.6">จากสถิติรางวัลที่ 1–3 · ${PERNAME[S.period]} · คะแนนสูงสุดจากสูตร ไม่ใช่โอกาสถูกรางวัล${new Date(nx+'T12:00:00').getDay()===0?'':''}</div>
   </section>
   <div class="px" style="margin-top:14px">${chips('period',PER)}</div>
@@ -575,15 +576,15 @@ function pageMyHome(){
   <div class="px" style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>Statistical Numbers — Top 10</h2><span class="sub">สูตร 4 ปัจจัย</span></div>
   ${myRowsHtml(top)}
   <section class="card px mt"><div class="sub">งวดล่าสุด ${dayName(MY_LATEST.date)} ${thDate(MY_LATEST.date)}</div>
-    <div class="grid3" style="margin-top:8px;text-align:center">${MY_LATEST.nums.map((n,j)=>`<div style="background:var(--bg);border-radius:10px;padding:8px"><div class="sub" style="font-size:11px">รางวัลที่ ${j+1}</div><div class="num" style="font-size:20px;letter-spacing:2px">${n}</div></div>`).join('')}</div></section>
-  <div class="note px mt" style="display:flex;gap:10px">${svg('info',20,'#E0B654')}<span>Magnum 4D มี 10,000 เลข ออกรางวัลที่ 1–3 รวม 3 เลขต่องวด ทุกเลขมีโอกาสเท่ากันในแต่ละงวด · ออกทุกพุธ เสาร์ อาทิตย์ และบางวันอังคารพิเศษ <a href="#" onclick="set({page:'perf'});return false"><b>ดูผลทดสอบย้อนหลัง</b></a></span></div>`;
+    <div class="grid3" style="margin-top:8px;text-align:center">${MY_LATEST.nums.map((n,j)=>`<div style="background:var(--tile);border-radius:10px;padding:8px"><div class="sub" style="font-size:11px">รางวัลที่ ${j+1}</div><div class="num" style="font-size:20px;letter-spacing:2px">${n}</div></div>`).join('')}</div></section>
+  <div class="note px mt" style="display:flex;gap:10px">${svg('info',20,'#8A6100')}<span>Magnum 4D มี 10,000 เลข ออกรางวัลที่ 1–3 รวม 3 เลขต่องวด ทุกเลขมีโอกาสเท่ากันในแต่ละงวด · ออกทุกพุธ เสาร์ อาทิตย์ และบางวันอังคารพิเศษ <a href="#" onclick="set({page:'perf'});return false"><b>ดูผลทดสอบย้อนหลัง</b></a></span></div>`;
 }
 function pageMyDetail(){
   const st=myStats(); const x=myRow(st,S.pick||myTop(st.sc,1)[0]);
   const ps=[...permSet(x.n)].filter(p=>p!==x.n);
   return `<header class="top" style="justify-content:flex-start"><button class="back" aria-label="กลับ" onclick="set({page:'home'})">${svg('back')}</button><div><div style="font-size:16px;font-weight:700">ที่มาของคะแนน</div><div class="sub">Magnum 4D · ${PERNAME[S.period]} (${st.P.length} งวด)</div></div></header>
   <section class="card px" style="text-align:center;padding:20px">
-    <div class="num" style="font-size:64px;line-height:1;color:var(--gold);letter-spacing:6px">${x.n}</div>
+    <div class="num" style="font-size:64px;line-height:1;color:var(--green);letter-spacing:6px">${x.n}</div>
     <div class="sub" style="margin-top:8px;font-size:13px">คะแนนสถิติ</div><div class="num" style="font-size:36px">${x.score.toFixed(1)}</div>
     <div class="sub" style="margin-top:6px">เลขสลับตำแหน่งมี ${ps.length} แบบ</div>
   </section>
@@ -599,12 +600,12 @@ function pageMyDetail(){
 }
 function pageMyStat(){
   const st=myStats();
-  const shades=['#182D5A','#2E4470','#6B6A5C','#A78B4F','#E0B654'];
+  const shades=['#EAF4F2','#C3E0DB','#86C0B8','#2B7F78','#0B5F5B'];
   const D=[...'0123456789'];
   const pos=[0,1,2,3].map(p=>{const c=Array(10).fill(0); st.P.forEach(r=>r.nums.forEach(n=>c[+n[p]]++)); return c;});
   const mx=Math.max(...pos.flat()), mn=Math.min(...pos.flat()); const lv=c=>mx===mn?2:Math.min(4,Math.floor((c-mn)/(mx-mn)*4.999));
   const heat=`<div class="heat" style="grid-template-columns:52px repeat(10,1fr)"><span></span>${D.map(d=>`<span style="height:16px;color:var(--muted);font-size:10px">${d}</span>`).join('')}
-    ${['หลักพัน','หลักร้อย','หลักสิบ','หลักหน่วย'].map((l,r)=>`<span style="color:var(--muted);font-size:11px;justify-content:flex-start">${l}</span>`+pos[r].map((c,d)=>{const L=lv(c);return `<span title="${l} เลข ${d}: ${c} ครั้ง" style="height:44px;flex-direction:column;background:${shades[L]};color:${L>=3?'#0A1630':'#D5DCE8'}">${d}<small style="font-size:9px;font-weight:500">${c}</small></span>`;}).join('')).join('')}</div>`;
+    ${['หลักพัน','หลักร้อย','หลักสิบ','หลักหน่วย'].map((l,r)=>`<span style="color:var(--muted);font-size:11px;justify-content:flex-start">${l}</span>`+pos[r].map((c,d)=>{const L=lv(c);return `<span title="${l} เลข ${d}: ${c} ครั้ง" style="height:44px;flex-direction:column;background:${shades[L]};color:${L>=3?'#FFFFFF':'#12312F'}">${d}<small style="font-size:9px;font-weight:500">${c}</small></span>`;}).join('')).join('')}</div>`;
   const hot=S.list==='hot'; let items, never=0;
   if(hot){ const idx=Array.from({length:10000},(_,i)=>i).sort((a,b)=>st.cnt[b]-st.cnt[a]||st.lastIdx[b]-st.lastIdx[a]); items=idx.slice(0,5).map(i=>myRow(st,MY_U[i])); }
   else { for(let i=0;i<10000;i++) if(st.lastIdx[i]<0) never++; const idx=Array.from({length:10000},(_,i)=>i).filter(i=>st.lastIdx[i]>=0).sort((a,b)=>st.lastIdx[a]-st.lastIdx[b]); items=idx.slice(0,5).map(i=>myRow(st,MY_U[i])); }
@@ -616,7 +617,7 @@ function pageMyStat(){
   <div class="px mt">${tabs('list',[['hot','เลขออกบ่อย (Hot)'],['cold','เลขขาด (Cold)']])}</div>
   <div class="px sub" style="margin-top:10px">${hot?'5 อันดับที่ออกบ่อยที่สุดในช่วงที่เลือก':`5 อันดับที่หายไปนานที่สุด (นับจากข้อมูลทั้งหมด)${never?` · อีก ${never} เลขยังไม่เคยออกในรางวัลที่ 1–3 เลย`:''}`}</div>
   <ol class="list px" style="margin-top:10px">${items.map(x=>`<li><button class="row" style="display:grid;grid-template-columns:80px 1fr 1fr;gap:8px" onclick="set({page:'detail',pick:'${x.n}'})">
-    <span class="num" style="font-size:22px;color:${hot?'var(--gold)':'var(--cold)'}">${x.n}</span>
+    <span class="num" style="font-size:22px;color:${hot?'var(--green)':'var(--goldtx)'}">${x.n}</span>
     <span><div class="sub" style="font-size:11px">${hot?'จำนวนครั้งที่ออก':'ไม่ปรากฏมาแล้ว'}</div><b>${hot?x.count+' ครั้ง':x.gap+' งวด'}</b></span>
     <span><div class="sub" style="font-size:11px">${hot?'แยกรางวัล 1/2/3':'ออกครั้งล่าสุด'}</div><b>${hot?x.p.join('/'):thDate(x.last)}</b></span></button></li>`).join('')}</ol>
   <div class="note px mt">เลขออกบ่อยหรือเลขขาด ไม่ได้แปลว่ามีโอกาสออกมากขึ้นในงวดถัดไป เป็นเพียงการสรุปข้อมูลในอดีต</div>`;
@@ -648,16 +649,16 @@ function pageMyPerf(){
     <div role="img" aria-label="กราฟเปรียบเทียบโมเดลกับการสุ่ม" style="position:relative;height:190px;display:grid;grid-template-columns:repeat(2,1fr);gap:40px;align-items:end;border-bottom:1px solid var(--line);margin-top:14px;padding:0 30px">
       <span style="position:absolute;left:0;right:0;bottom:${bh(base)}px;border-top:2px dashed var(--muted)"></span>
       <span style="display:flex;flex-direction:column;align-items:center;gap:6px"><b style="font-size:12px">${rate.toFixed(1)}%</b><i style="display:block;width:100%;border-radius:8px 8px 0 0;height:${bh(rate)}px;background:var(--gold)"></i></span>
-      <span style="display:flex;flex-direction:column;align-items:center;gap:6px"><b style="font-size:12px">${base}%</b><i style="display:block;width:100%;border-radius:8px 8px 0 0;height:${bh(base)}px;background:#4A5F86"></i></span>
+      <span style="display:flex;flex-direction:column;align-items:center;gap:6px"><b style="font-size:12px">${base}%</b><i style="display:block;width:100%;border-radius:8px 8px 0 0;height:${bh(base)}px;background:#B5C6C2"></i></span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px;text-align:center;font-size:11px;color:var(--muted);margin-top:6px;padding:0 30px"><span>สูตรสถิติ</span><span>สุ่ม 10 เลข</span></div></section>
   <div class="card px mt" style="padding:0;overflow:hidden"><table>
     <tr><th>กลุ่ม</th><th>ตรงตัว</th><th>ตรงแบบสลับ</th></tr>
     <tr><td><b>สูตรสถิติ</b></td><td>${exH}/${n} (${(exH/n*100).toFixed(1)}%)</td><td>${pmH}/${n} (${(pmH/n*100).toFixed(1)}%)</td></tr>
     <tr><td><b>สุ่ม 10 เลข</b></td><td>0.3%</td><td>5.0%</td></tr></table></div>
-  <div class="note px mt"><b style="color:var(--gold)">อ่านผล:</b> 4D มี 10,000 เลข ถ้าสุ่ม 10 เลขจะตรงกับรางวัลที่ 1–3 แค่ประมาณ 1 งวดในทุก 330 งวด ผลของสูตรที่ใกล้เส้นนี้ แปลว่ายังไม่ดีกว่าการสุ่ม</div>
+  <div class="note px mt"><b style="color:var(--green)">อ่านผล:</b> 4D มี 10,000 เลข ถ้าสุ่ม 10 เลขจะตรงกับรางวัลที่ 1–3 แค่ประมาณ 1 งวดในทุก 330 งวด ผลของสูตรที่ใกล้เส้นนี้ แปลว่ายังไม่ดีกว่าการสุ่ม</div>
   <div class="px" style="margin-top:18px"><h2>ผลรายงวดล่าสุด</h2></div>
-  <ul class="list px" style="margin-top:10px">${bt.res.slice(-8).reverse().map(r=>{const hit=exact?r.exact:r.perm;return `<li class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${dayName(r.date)} ${thDate(r.date)}</b><div class="sub">ผล <span class="num" style="color:#fff;letter-spacing:1px">${r.result.join(' · ')}</span></div></span><span class="badge" style="${hit?'background:var(--gold);color:var(--bg)':'border:1px solid var(--line);color:var(--muted)'}">${hit?'ถูก':'ไม่ถูก'}</span></div><div class="sub" style="margin-top:6px;letter-spacing:.5px">Top 10: ${r.top.join(' ')}</div></li>`;}).join('')}</ul>`;
+  <ul class="list px" style="margin-top:10px">${bt.res.slice(-8).reverse().map(r=>{const hit=exact?r.exact:r.perm;return `<li class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b>${dayName(r.date)} ${thDate(r.date)}</b><div class="sub">ผล <span class="num" style="color:var(--text);letter-spacing:1px">${r.result.join(' · ')}</span></div></span><span class="badge" style="${hit?'background:var(--gold);color:var(--ink)':'border:1px solid var(--line);color:var(--muted)'}">${hit?'ถูก':'ไม่ถูก'}</span></div><div class="sub" style="margin-top:6px;letter-spacing:.5px">Top 10: ${r.top.join(' ')}</div></li>`;}).join('')}</ul>`;
 }
 
 const PAGES={home:pageHome,detail:pageDetail,stat:pageStat,pop:pagePop,perf:pagePerf,admin:pageAdmin};
@@ -675,27 +676,27 @@ function pageMyHistory(){
   const dg=S.myDigit, n=S.myN, streak=myUnitStreak(dg), alert=streak>=n, st=myAlertStats(dg,n);
   const last50=MY_ALL.slice(-50).reverse();
   const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'—';
-  const cell=(v,hl)=>`<td style="text-align:center;padding:9px 0;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;${hl?'background:var(--gold);color:var(--bg);border-radius:8px':''}">${v}</td>`;
+  const cell=(v,hl)=>`<td style="text-align:center;padding:9px 0;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;${hl?'background:var(--gold);color:var(--ink);border-radius:8px':''}">${v}</td>`;
   return topHeader('หวยมาเลย์','Magnum 4D · รางวัลที่ 1 ย้อนหลัง').replace('<span class="pill">ข้อมูลตัวอย่าง</span>',REAL_PILL) + `
   <section class="card px">
     <div style="font-weight:700">ตั้งแจ้งเตือนหลักหน่วย</div>
     <div class="sub" style="margin-top:10px">เลขที่ต้องการติดตาม</div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px">${[...'0123456789'].map(d=>`<button onclick="set({myDigit:'${d}'})" style="min-height:44px;border-radius:10px;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;border:1px solid ${d===dg?'var(--gold)':'var(--line)'};background:${d===dg?'var(--gold)':'transparent'};color:${d===dg?'var(--bg)':'#fff'}">${d}</button>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px">${[...'0123456789'].map(d=>`<button onclick="set({myDigit:'${d}'})" style="min-height:44px;border-radius:10px;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;border:1px solid ${d===dg?'var(--gold)':'var(--line)'};background:${d===dg?'var(--gold)':'transparent'};color:${d===dg?'var(--ink)':'var(--text)'}">${d}</button>`).join('')}</div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px">
       <span class="sub">แจ้งเตือนเมื่อหายไปติดต่อกัน</span>
       <span style="display:flex;align-items:center;gap:8px">
-        <button aria-label="ลดจำนวนงวด" onclick="set({myN:Math.max(2,S.myN-1)})" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:#fff;font-size:22px">−</button>
+        <button aria-label="ลดจำนวนงวด" onclick="set({myN:Math.max(2,S.myN-1)})" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:22px">−</button>
         <b style="min-width:64px;text-align:center">${n} งวด</b>
-        <button aria-label="เพิ่มจำนวนงวด" onclick="set({myN:Math.min(30,S.myN+1)})" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:#fff;font-size:22px">+</button>
+        <button aria-label="เพิ่มจำนวนงวด" onclick="set({myN:Math.min(30,S.myN+1)})" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:22px">+</button>
       </span>
     </div>
   </section>
-  ${alert?`<section class="px mt" style="border:2px solid #FF6B6B;background:rgba(255,107,107,.12);border-radius:16px;padding:14px">
-      <div style="color:#FF8A8A;font-weight:700;font-size:16px">⚠️ แจ้งเตือน: เลข ${dg} ในหลักหน่วยหายไป ${streak} งวดติดต่อกันแล้ว</div>
+  ${alert?`<section class="px mt" style="border:2px solid #D64545;background:#FDEEEE;border-radius:16px;padding:14px">
+      <div style="color:#B42323;font-weight:700;font-size:16px">⚠️ แจ้งเตือน: เลข ${dg} ในหลักหน่วยหายไป ${streak} งวดติดต่อกันแล้ว</div>
       <div class="sub" style="margin-top:8px">12 งวดล่าสุด</div>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px">${MY_ALL.slice(-12).reverse().map(r=>`<span style="border:1px solid var(--line);border-radius:8px;padding:4px 2px;text-align:center"><span class="sub" style="font-size:10px;display:block;white-space:nowrap">${thDate(r.date)}</span><span class="num" style="font-size:16px;letter-spacing:1px">${r.nums[0].slice(0,3)}<span style="color:#FF8A8A">${r.nums[0][3]}</span></span></span>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px">${MY_ALL.slice(-12).reverse().map(r=>`<span style="border:1px solid var(--line);border-radius:8px;padding:4px 2px;text-align:center"><span class="sub" style="font-size:10px;display:block;white-space:nowrap">${thDate(r.date)}</span><span class="num" style="font-size:16px;letter-spacing:1px">${r.nums[0].slice(0,3)}<span style="color:#B42323">${r.nums[0][3]}</span></span></span>`).join('')}</div>
     </section>`
-  :`<section class="card px mt"><div style="font-weight:700;color:#7FE0A8">ยังไม่ถึงเกณฑ์แจ้งเตือน</div><div class="sub" style="margin-top:6px">เลข ${dg} ในหลักหน่วยหายไป ${streak} งวด (ตั้งไว้ ${n} งวด)</div></section>`}
+  :`<section class="card px mt"><div style="font-weight:700;color:#0F7A4A">ยังไม่ถึงเกณฑ์แจ้งเตือน</div><div class="sub" style="margin-top:6px">เลข ${dg} ในหลักหน่วยหายไป ${streak} งวด (ตั้งไว้ ${n} งวด)</div></section>`}
   <div class="note px" style="margin-top:10px;line-height:1.6">จากผลจริง ${st.total.toLocaleString()} งวด: เงื่อนไขนี้ (เลข ${dg} หาย ${n} งวดขึ้นไป) เกิดขึ้น ${pct(st.on,st.total)} ของงวดทั้งหมด · หลังเกิดเงื่อนไข งวดถัดไปเลข ${dg} ออกที่หลักหน่วย ${pct(st.nextHit,st.nextN)} เทียบกับปกติทุกงวด ${pct(st.hit,st.total)} — เลขที่หายนานไม่ได้มีโอกาสออกมากขึ้น</div>
   <div class="px" style="margin-top:18px;display:flex;justify-content:space-between;align-items:baseline"><h2>ย้อนหลัง 50 งวด</h2><span class="sub">ล่าสุด ${dayName(MY_LATEST.date)} ${thDate(MY_LATEST.date)}</span></div>
   <div class="card px" style="margin-top:10px;padding:6px 10px">
